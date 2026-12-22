@@ -1,0 +1,88 @@
+## Pseudocode Sistem Kasir Minimarket Sederhana
+
+text
+PROGRAM KasirMinimarketSederhana
+KAMUS (DEKLARASI)
+    namaKasir, namaBarang, ulangTransaksi, statusMember : string
+    pilihanMenu, jumlahBeli, totalItem                  : integer
+    hargaSatuan, subtotal, totalBelanja, diskon         : real
+    totalAkhir, uangBayar, kembalian                    : real
+    isMember, lanjutBelanja, transaksiAktif             : boolean
+
+ALGORITMA
+    INPUT(namaKasir)
+    transaksiAktif ← true
+
+    WHILE (transaksiAktif == true) DO
+        totalBelanja ← 0
+        totalItem ← 0
+        lanjutBelanja ← true
+
+        WHILE (lanjutBelanja == true) DO
+            OUTPUT("1. Tambah Barang | 2. Selesai & Bayar")
+            INPUT(pilihanMenu)
+
+            IF (pilihanMenu == 1) THEN
+                INPUT(namaBarang)
+                
+                REPEAT
+                    INPUT(hargaSatuan)
+                UNTIL (hargaSatuan > 0)
+
+                REPEAT
+                    INPUT(jumlahBeli)
+                UNTIL (jumlahBeli > 0)
+
+                subtotal ← hargaSatuan * jumlahBeli
+                totalBelanja ← totalBelanja + subtotal
+                totalItem ← totalItem + jumlahBeli
+
+            ELSE IF (pilihanMenu == 2) THEN
+                IF (totalItem == 0) THEN
+                    OUTPUT("Keranjang masih kosong")
+                ELSE
+                    lanjutBelanja ← false
+                ENDIF
+            ELSE
+                OUTPUT("Pilihan menu tidak valid")
+            ENDIF
+        ENDWHILE
+
+        INPUT(statusMember)
+        IF (statusMember == "y" OR statusMember == "Y") THEN
+            isMember ← true
+        ELSE
+            isMember ← false
+        ENDIF
+
+        diskon ← 0
+        IF (totalBelanja >= 100000) THEN
+            diskon ← totalBelanja * 0.10
+        ELSE IF (totalBelanja >= 50000) THEN
+            diskon ← totalBelanja * 0.05
+        ENDIF
+
+        IF (isMember == true) THEN
+            diskon ← diskon + (totalBelanja * 0.05)
+        ENDIF
+
+        totalAkhir ← totalBelanja - diskon
+        OUTPUT(totalItem, totalBelanja, diskon, totalAkhir)
+
+        INPUT(uangBayar)
+        WHILE (uangBayar < totalAkhir) DO
+            OUTPUT("Uang kurang")
+            INPUT(uangBayar)
+        ENDWHILE
+
+        kembalian ← uangBayar - totalAkhir
+        OUTPUT("Struk:", namaKasir, isMember, totalBelanja, diskon, totalAkhir, uangBayar, kembalian)
+
+        INPUT(ulangTransaksi)
+        IF (ulangTransaksi != "y" AND ulangTransaksi != "Y") THEN
+            transaksiAktif ← false
+        ENDIF
+    ENDWHILE
+
+    OUTPUT("Program Kasir Selesai")
+ENDPROGRAM
